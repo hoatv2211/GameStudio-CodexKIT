@@ -45,6 +45,26 @@ class SecretScanTests(unittest.TestCase):
             self.assertEqual(1, len(findings))
             self.assertEqual("docs/release.md", findings[0].path.as_posix())
 
+    def test_ignores_root_and_nested_build_target_trees(self) -> None:
+        from scripts.secret_scan import scan_repository
+
+        with temporary_directory() as temp:
+            root = Path(temp)
+            secret = "gh" + "p_" + "abcdefghijklmnopqrstuvwxyz" + "1234567890"
+            (root / "docs").mkdir()
+            (root / "docs" / "release.md").write_text(secret, encoding="utf-8")
+            for generated in (
+                root / "target" / "debug" / "deps" / "generated.txt",
+                root / "app" / "src-tauri" / "target" / "debug" / "generated.txt",
+            ):
+                generated.parent.mkdir(parents=True)
+                generated.write_text(secret, encoding="utf-8")
+
+            findings = scan_repository(root)
+
+            self.assertEqual(1, len(findings))
+            self.assertEqual("docs/release.md", findings[0].path.as_posix())
+
     def test_ignores_root_superpowers_without_hiding_distributable_content(self) -> None:
         from scripts.secret_scan import scan_repository
 
@@ -90,6 +110,16 @@ class SecretScanTests(unittest.TestCase):
         findings = scan_text(text, Path(".env"))
         self.assertEqual(2, len(findings))
         self.assertEqual({"high-entropy-secret"}, {finding.kind for finding in findings})
+
+    def test_ignores_assignment_text_embedded_in_code_string_literals(self) -> None:
+        from scripts.secret_scan import scan_text
+
+        text = (
+            'std::fs::write(dir.path().join(".env"), "TOKEN=do-not-return\\n").unwrap();\n'
+            'std::fs::write(dir.path().join(".ENV"), "TOKEN=do-not-return\\n").unwrap();\n'
+        )
+
+        self.assertEqual([], scan_text(text, Path("backend/tests/fixture.rs")))
 
     def test_detects_complete_secret_identifier_assignments(self) -> None:
         from scripts.secret_scan import scan_text

@@ -5,6 +5,29 @@ name: deterministic-gates
   pull_request:
 
 jobs:
+  desktop-changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      desktop: ${{ steps.filter.outputs.desktop }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            desktop:
+              - 'app/**'
+              - 'backend/**'
+              - 'agents/**'
+              - 'skills/**'
+              - 'registry/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - '.github/workflows/**'
+
   verify:
     strategy:
       fail-fast: false
@@ -48,3 +71,55 @@ jobs:
           exit "$status"
       - name: Diff whitespace
         run: git diff --check
+
+  frontend:
+    needs: desktop-changes
+    if: needs.desktop-changes.outputs.desktop == 'true'
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install locked frontend dependencies
+        run: npm.cmd ci
+      - name: Frontend tests
+        run: npm.cmd test -- --run
+      - name: Frontend typecheck
+        run: npm.cmd run typecheck
+      - name: Frontend build
+        run: npm.cmd run build
+
+  rust:
+    needs: desktop-changes
+    if: needs.desktop-changes.outputs.desktop == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install required Rust components
+        run: rustup component add rustfmt clippy
+      - name: Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Rust workspace tests
+        run: cargo test --workspace --locked
+      - name: Rust clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install locked frontend dependencies for packaging
+        working-directory: app
+        run: npm.cmd ci
+      - name: Build native Windows packages
+        working-directory: app
+        run: npm.cmd run package
+      - name: Verify native artifacts and bundled resources without execution or installation
+        shell: pwsh
+        run: ./app/src-tauri/tests/package_smoke.ps1

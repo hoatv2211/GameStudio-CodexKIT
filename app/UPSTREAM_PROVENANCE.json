@@ -1,0 +1,103 @@
+{
+  "upstream": {
+    "repository": "https://github.com/wellingfeng/UltraGameStudio",
+    "commit": "6ec4cf7d3775ba4663534238e431296b37b6c446",
+    "version": "0.5.16",
+    "license": "MIT"
+  },
+  "referenceBoundary": "read-only",
+  "files": [
+    {
+      "path": "app/src/App.tsx",
+      "upstreamPath": "app/src/App.tsx",
+      "mode": "adapted",
+      "note": "Three-region workspace information architecture used as a reference; implementation and state contracts are new."
+    },
+    {
+      "path": "app/src/components/Sidebar.tsx",
+      "upstreamPath": "app/src/panels/Sidebar.tsx",
+      "mode": "adapted",
+      "note": "Project, session, history, and studio navigation concepts were adapted into a smaller independently authored component."
+    },
+    {
+      "path": "app/src/components/StatusBar.tsx",
+      "upstreamPath": "app/src/components/StatusBar.tsx",
+      "mode": "adapted",
+      "note": "Runtime and session status concepts were adapted; the status data and rendering contracts are independently authored."
+    },
+    {
+      "path": "app/src/studio/store.ts",
+      "upstreamPath": "app/src/store/types.ts",
+      "mode": "adapted",
+      "note": "Session and message state vocabulary was adapted into the local typed workspace store; no upstream store source was copied."
+    },
+    {
+      "path": "app/src/studio/store.ts",
+      "upstreamPath": "app/src/store/useStore.ts",
+      "mode": "adapted",
+      "note": "Store update and selection concepts were adapted behind independently authored bridge and persistence boundaries."
+    },
+    {
+      "path": "app/src/panels/AIDock.tsx",
+      "upstreamPath": "app/src/panels/AIDock.tsx",
+      "mode": "adapted",
+      "note": "Chat/composer interaction rhythm referenced; safety and task contracts are reimplemented."
+    },
+    {
+      "path": "app/src/panels/ToolActivityCard.tsx",
+      "upstreamPath": "app/src/components/ai/ToolCard.tsx",
+      "mode": "adapted",
+      "note": "Expandable tool-card presentation concepts for bounded arguments, results, diffs, duration, and truncation were referenced; no source or assets were copied."
+    },
+    {
+      "path": "app/src/panels/ToolActivityCard.tsx",
+      "upstreamPath": "app/src/components/ai/lib/toolEvent.ts",
+      "mode": "adapted",
+      "note": "Tool-event status and activity projection concepts were referenced; the broker event contract is independently authored."
+    },
+    {
+      "path": "app/src/panels/AIDock.tsx",
+      "upstreamPath": "app/src/core/interaction.ts",
+      "mode": "adapted",
+      "note": "Confirm/cancel interaction rhythm was referenced for one-shot approval UX; approval authority and state are independently implemented."
+    },
+    {
+      "path": "app/src/panels/ProjectFileTree.tsx",
+      "upstreamPath": "app/src/panels/ProjectFileTree.tsx",
+      "mode": "adapted",
+      "note": "File and result-pane concepts referenced with bounded, evidence-aware project access."
+    },
+    {
+      "path": "app/src/panels/SkillPicker.tsx",
+      "upstreamPath": "app/src/lib/gameSkill.ts",
+      "mode": "reference",
+      "note": "Slash-command and picker concepts only; canonical KIT skills remain backend-owned and are not copied."
+    },
+    {
+      "path": "app/src/panels/BackendPanel.tsx",
+      "upstreamPath": "app/src/components/RemoteWorkspaceStatusBadge.tsx",
+      "mode": "reference",
+      "note": "Only explicit checking/ready/unavailable vocabulary was adapted from the pinned reference; no code or assets were copied."
+    },
+    {
+      "path": "app/src/panels/ScheduledTaskDialog.tsx",
+      "upstreamPath": "app/src/panels/ScheduledTaskDialog.tsx",
+      "mode": "adapted",
+      "note": "Scheduling form and cadence concepts were adapted; validation and native bridge contracts are independently authored."
+    },
+    {
+      "path": "backend/src/schedules.rs",
+      "upstreamPath": "app/src/store/types.ts",
+      "mode": "adapted",
+      "note": "Scheduling model vocabulary was adapted into an independently authored backend-owned persistence and validation boundary."
+    },
+    {
+      "path": "app/src/i18n/",
+      "upstreamPath": "app/src/lib/i18n.ts",
+      "mode": "reference",
+      "note": "Locale-selection concept only; catalogs and keys are independently authored."
+    }
+  ],
+  "copiedSource": false,
+  "summary": "No substantial UltraGameStudio source, generated output, branding, or skill files were copied."
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.task1-backup/

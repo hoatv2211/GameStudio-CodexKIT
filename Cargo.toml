@@ -1,0 +1,4 @@
+[workspace]
+members = ["backend", "app/src-tauri"]
+default-members = ["backend", "app/src-tauri"]
+resolver = "2"

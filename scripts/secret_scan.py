@@ -28,7 +28,7 @@ ASSIGNMENT_PATTERN = re.compile(
     r"(?i)\b(?:password|passwd|secret|token|api[_-]?key|client[_-]?secret|"
     r"access_token|aws_secret_access_key)\b"
     rf"\s*[:=]\s*(?:['\"](?P<quoted>[^'\"]{{20,}})['\"]|"
-    rf"(?P<unquoted>(?:{DOTTED_CALL_VALUE_PATTERN}|[^\s#;,]{{20,}})))"
+    rf"(?P<unquoted>(?:{DOTTED_CALL_VALUE_PATTERN}|[^\s#;,'\"]{{20,}})))"
 )
 RUNTIME_CALL_PATTERN = re.compile(
     DOTTED_CALLABLE_PATTERN + r"\(\s*(?:\d+\s*(?:,\s*\d+\s*)*)?\)"
@@ -49,6 +49,7 @@ EXCLUDED_DIRECTORY_NAMES = {
     "adapters",
     "dist",
     "node_modules",
+    "target",
 }
 
 

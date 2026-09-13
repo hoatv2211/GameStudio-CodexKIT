@@ -20,3 +20,9 @@ evidence/**/changed-files.txt
 dist/
 adapters/
 /.superpowers
+/target/
+/backend/.env*
+/backend/.venv/
+/backend/.cache/
+/backend/.pytest_cache/
+/backend/__pycache__/
