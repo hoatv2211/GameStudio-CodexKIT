@@ -147,11 +147,21 @@ pub fn probe_provider(request: &ProviderProbeRequest) -> Result<ProbeResult, App
     };
 
     if !request.generation_probe {
-        let supports_discovery = json
-            .get("data")
-            .and_then(serde_json::Value::as_array)
-            .is_some();
-        return Ok(if supports_discovery {
+        let Some(models) = json.get("data").and_then(serde_json::Value::as_array) else {
+            return Ok(ProbeResult {
+                status: ProbeStatus::Limited,
+                detail: "Provider responded but model discovery was not observed.".into(),
+                capabilities: vec![],
+                observed_project_path: None,
+            });
+        };
+        let model_found = models.iter().any(|entry| {
+            entry
+                .get("id")
+                .and_then(serde_json::Value::as_str)
+                .is_some_and(|id| id == request.model)
+        });
+        return Ok(if model_found {
             ProbeResult {
                 status: ProbeStatus::Connected,
                 detail: "Provider model discovery responded.".into(),
@@ -161,8 +171,8 @@ pub fn probe_provider(request: &ProviderProbeRequest) -> Result<ProbeResult, App
         } else {
             ProbeResult {
                 status: ProbeStatus::Limited,
-                detail: "Provider responded but model discovery was not observed.".into(),
-                capabilities: vec![],
+                detail: "Provider responded but did not advertise the configured model.".into(),
+                capabilities: vec!["modelUnverified".into()],
                 observed_project_path: None,
             }
         });

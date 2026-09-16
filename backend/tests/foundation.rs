@@ -660,6 +660,23 @@ fn provider_reports_401_without_leaking_credential_or_url() {
 }
 
 #[test]
+fn provider_does_not_claim_connected_when_configured_model_is_missing() {
+    let body = r#"{"data":[{"id":"gpt-6-astra"}]}"#;
+    let (url, _, server) =
+        fake_http_server(vec![http_response("200 OK", "application/json", body, "")]);
+    let result = probe_provider(&ProviderProbeRequest {
+        base_url: url,
+        model: "gpt-5.6-sol".into(),
+        credential: Some("session-secret".into()),
+        generation_probe: false,
+    })
+    .unwrap();
+    server.join().unwrap();
+    assert_eq!(result.status, ProbeStatus::Limited);
+    assert!(result.detail.to_ascii_lowercase().contains("model"));
+}
+
+#[test]
 fn provider_connection_failure_returns_safe_diagnostic() {
     let reserved = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let unavailable = reserved.local_addr().unwrap();

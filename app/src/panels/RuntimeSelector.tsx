@@ -17,20 +17,35 @@ export interface ProviderRuntimeContext {
   credential: string;
 }
 
+export interface ProviderSessionCredential {
+  providerId: string;
+  endpoint: string;
+  model: string;
+  credential: string;
+}
+
 export interface RuntimeSelectorProps {
   value: RuntimeId;
   runtimes: RuntimeInfo[];
   providers: ProviderPreset[];
+  sessionCredentials?: readonly ProviderSessionCredential[];
   disabled: boolean;
   onChange: (runtime: RuntimeId) => void;
   onProviderContextChange?: (context: ProviderRuntimeContext) => void;
 }
 
-export function RuntimeSelector({ value, runtimes, providers, disabled, onChange, onProviderContextChange }: RuntimeSelectorProps) {
+export function RuntimeSelector({ value, runtimes, providers, sessionCredentials = [], disabled, onChange, onProviderContextChange }: RuntimeSelectorProps) {
   const { t } = useI18n();
   const initialPreset = providers[0];
+  const credentialFor = (preset: ProviderPreset | undefined) => sessionCredentials.find((entry) => (
+    Boolean(preset)
+      && entry.credential
+      && entry.endpoint === preset!.baseUrl
+      && entry.model === preset!.model
+      && (!entry.providerId || entry.providerId === preset!.id)
+  ))?.credential ?? '';
   const [provider, setProvider] = useState<ProviderRuntimeContext>({
-    providerId: initialPreset?.id ?? '', endpoint: initialPreset?.baseUrl ?? '', model: initialPreset?.model ?? '', credential: '',
+    providerId: initialPreset?.id ?? '', endpoint: initialPreset?.baseUrl ?? '', model: initialPreset?.model ?? '', credential: credentialFor(initialPreset),
   });
   const [providerExpanded, setProviderExpanded] = useState(!initialPreset);
 
@@ -49,16 +64,17 @@ export function RuntimeSelector({ value, runtimes, providers, disabled, onChange
       if (current.providerId === selected.id
         && current.endpoint === selected.baseUrl
         && current.model === selected.model) {
-        return current;
+        const remembered = credentialFor(selected);
+        return !current.credential && remembered ? { ...current, credential: remembered } : current;
       }
       return {
         providerId: selected.id,
         endpoint: selected.baseUrl,
         model: selected.model,
-        credential: '',
+        credential: credentialFor(selected),
       };
     });
-  }, [providers]);
+  }, [providers, sessionCredentials]);
 
   useEffect(() => {
     onProviderContextChange?.(provider);

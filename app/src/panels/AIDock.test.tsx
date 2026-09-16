@@ -90,6 +90,19 @@ describe('AIDock', () => {
     expect(view.container.querySelector('img')).toBeNull();
   });
 
+  it('surfaces a provider failure in the chat surface', () => {
+    renderDock({
+      runtime: 'openai-compatible',
+      taskStatus: 'failed',
+      task: {
+        taskId: 'task-1', status: 'failed', sequence: 2, text: '', toolActivities: [], fileChanges: [], commands: [], warnings: [],
+        error: { code: 'provider_auth', message: 'Provider rejected the credential.' },
+      } satisfies TaskView,
+    });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Provider rejected the credential.');
+  });
+
   it('keeps a bottom-pinned conversation following streamed content', () => {
     const initial: StudioMessage[] = [{ id: 'assistant-1', role: 'assistant', content: 'Working', taskId: 'task-1' }];
     const { view, props } = renderDock({ messages: initial, taskStatus: 'running' });

@@ -592,6 +592,27 @@ fn redacts_auth_and_rate_limit_responses() {
 }
 
 #[test]
+fn classifies_provider_service_failures_without_echoing_body() {
+    let port = fixture_server_status("503 Service Unavailable", "auth_unavailable=super-secret");
+    let events = Arc::new(Mutex::new(Vec::new()));
+    let sink_events = events.clone();
+    let _handle = ProviderChatAdapter::new()
+        .start_chat(
+            request(port),
+            Arc::new(move |event| sink_events.lock().unwrap().push(event)),
+        )
+        .unwrap();
+    wait(&events);
+    assert!(matches!(
+        &events.lock().unwrap().last().unwrap().kind,
+        TaskEventKind::TaskFailed { code, message }
+            if code == "provider_unavailable"
+                && message.contains("HTTP 503")
+                && !message.contains("super-secret")
+    ));
+}
+
+#[test]
 fn cancellation_is_idempotent_and_blocks_late_stream_output() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let port = listener.local_addr().unwrap().port();

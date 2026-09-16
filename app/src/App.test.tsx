@@ -430,6 +430,7 @@ describe('Game Studio workspace', () => {
   it('keeps approval side-effect-free in the web preview', async () => {
     const user = userEvent.setup();
     const project = { id: 'project-1', name: 'Arena', canonicalPath: 'D:\\Games\\Arena', unityVersion: '6000.3', registeredAt: '2026-09-08T00:00:00Z' };
+    const provider = { id: 'provider-1', name: 'Preview Gateway', baseUrl: 'http://127.0.0.1:8080/v1', model: 'fake', protocol: 'openai-compatible' as const, updatedAt: '2026-09-09T00:00:00Z' };
     const session = {
       ...sessionManagementDefaults,
       id: 'session-1', projectId: project.id, title: 'Broker task', runtime: 'openai-compatible' as const, locale: 'en-US' as const,
@@ -444,6 +445,7 @@ describe('Game Studio workspace', () => {
       ...emptyWorkspace,
       settings: { ...settings, defaultRuntime: 'openai-compatible' },
       projects: [project],
+      providers: [provider],
     });
     expect(await screen.findByRole('heading', { name: 'Broker task' })).toBeVisible();
 
@@ -465,6 +467,30 @@ describe('Game Studio workspace', () => {
     expect(await screen.findByText('Approval is unavailable in preview mode')).toBeVisible();
     await user.click(await screen.findByRole('button', { name: 'Approve once' }));
     expect(bridge.respondToolApproval).not.toHaveBeenCalled();
+  });
+
+  it('resolves the current provider before the first turn even when the dock callback has not settled', async () => {
+    const user = userEvent.setup();
+    const project = { id: 'project-1', name: 'Arena', canonicalPath: 'D:\\Games\\Arena', unityVersion: '6000.3', registeredAt: '2026-09-08T00:00:00Z' };
+    const session = {
+      ...sessionManagementDefaults,
+      id: 'session-provider', projectId: project.id, title: 'Provider task', runtime: 'openai-compatible' as const, locale: 'en-US' as const,
+      status: 'idle' as const, activeTaskId: null, createdAt: '2026-09-09T00:00:00Z', updatedAt: '2026-09-09T00:00:00Z', messages: [],
+    };
+    const provider = { id: 'provider-1', name: 'Local Gateway', baseUrl: 'http://127.0.0.1:8080/v1', model: 'fake', protocol: 'openai-compatible' as const, updatedAt: '2026-09-09T00:00:00Z' };
+    vi.mocked(bridge.listSessions).mockResolvedValue([session]);
+    vi.spyOn(bridge, 'sendSessionTurn').mockResolvedValue({ taskId: 'task-provider', sessionId: session.id });
+    renderApp({ ...emptyWorkspace, projects: [project], providers: [provider], settings: { ...settings, defaultRuntime: 'openai-compatible' } });
+
+    await user.type(await screen.findByRole('textbox', { name: 'Message' }), 'Inspect project');
+    await user.click(screen.getByRole('button', { name: 'Send' }));
+
+    await vi.waitFor(() => expect(bridge.sendSessionTurn).toHaveBeenCalledWith({
+      sessionId: session.id,
+      prompt: 'Inspect project',
+      providerId: provider.id,
+      model: provider.model,
+    }));
   });
 
   it('shows safe terminal context errors instead of false empty evidence', async () => {

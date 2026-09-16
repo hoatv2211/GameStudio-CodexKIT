@@ -1,4 +1,4 @@
-import { Button } from '@fluentui/react-components';
+import { Button, MessageBar, MessageBarBody } from '@fluentui/react-components';
 import { Bot24Regular, LockClosed20Regular } from '@fluentui/react-icons';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { bridge, runtimeMode } from '../bridge';
@@ -9,7 +9,7 @@ import type { ComposerSubmission, ProviderPreset, RespondToolApprovalRequest, Ru
 import { Composer, seedComposerWorkflowDraft } from './Composer';
 import { StudioWorkflowLauncher, type WorkflowPacketDraft } from './StudioWorkflowLauncher';
 import { MessageTimeline } from './MessageTimeline';
-import { RuntimeSelector, type ProviderRuntimeContext } from './RuntimeSelector';
+import { RuntimeSelector, type ProviderRuntimeContext, type ProviderSessionCredential } from './RuntimeSelector';
 import { SkillPicker } from './SkillPicker';
 import { ToolActivityCard } from './ToolActivityCard';
 
@@ -66,6 +66,7 @@ export interface AIDockProps {
   runtime: RuntimeId;
   runtimes: RuntimeInfo[];
   providers?: ProviderPreset[];
+  sessionCredentials?: readonly ProviderSessionCredential[];
   messages: StudioMessage[];
   taskStatus: TaskStatus;
   task?: TaskView;
@@ -170,7 +171,7 @@ export function AIDock(props: AIDockProps) {
       <header className="ai-dock-header">
         <span className="surface-icon"><Bot24Regular aria-hidden="true" /></span>
         <div><h1 id="ai-dock-title">{props.sessionTitle}</h1><p>{props.projectName} · {t(statusLabels[props.taskStatus])}</p></div>
-        <RuntimeSelector value={props.runtime} runtimes={props.runtimes} providers={props.providers ?? []} disabled={runtimeLocked} onChange={props.onRuntimeChange} onProviderContextChange={updateProviderContext} />
+        <RuntimeSelector value={props.runtime} runtimes={props.runtimes} providers={props.providers ?? []} sessionCredentials={props.sessionCredentials} disabled={runtimeLocked} onChange={props.onRuntimeChange} onProviderContextChange={updateProviderContext} />
       </header>
       <div
         ref={scrollRef}
@@ -191,6 +192,9 @@ export function AIDock(props: AIDockProps) {
           </>
         )}
         <MessageTimeline messages={props.messages} />
+        {props.task?.error && props.taskStatus === 'failed' && (
+          <MessageBar intent="error" role="alert"><MessageBarBody>{props.task.error.message}</MessageBarBody></MessageBar>
+        )}
         {props.task && <ToolActivityCard task={props.task} />}
         {props.taskStatus === 'waitingApproval' && (
           <section ref={approvalCardRef} className="approval-card" aria-label={t('approval.title')} aria-live="polite" tabIndex={-1}>

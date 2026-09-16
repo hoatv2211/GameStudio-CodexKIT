@@ -311,18 +311,45 @@ fn run_stream(
             emitter.fail("provider_redirect", "Provider redirect was refused.");
             return;
         }
-        if status == reqwest::StatusCode::UNAUTHORIZED {
+        if matches!(
+            status,
+            reqwest::StatusCode::UNAUTHORIZED | reqwest::StatusCode::FORBIDDEN
+        ) {
             emitter.fail("provider_auth", "Provider rejected the credential.");
+            return;
+        }
+        if status == reqwest::StatusCode::NOT_FOUND {
+            emitter.fail(
+                "provider_model",
+                "Provider endpoint or configured model was not found.",
+            );
             return;
         }
         if status == reqwest::StatusCode::TOO_MANY_REQUESTS {
             emitter.fail("provider_rate_limit", "Provider rate limit was reached.");
             return;
         }
+        if matches!(
+            status,
+            reqwest::StatusCode::REQUEST_TIMEOUT | reqwest::StatusCode::GATEWAY_TIMEOUT
+        ) {
+            emitter.fail("provider_timeout", "Provider request timed out.");
+            return;
+        }
+        if status.is_server_error() {
+            emitter.fail(
+                "provider_unavailable",
+                &format!(
+                    "Provider service is unavailable (HTTP {}).",
+                    status.as_u16()
+                ),
+            );
+            return;
+        }
         if !status.is_success() {
             emitter.fail(
                 "provider_response",
-                "Provider returned an unsuccessful response.",
+                &format!("Provider returned HTTP {}.", status.as_u16()),
             );
             return;
         }

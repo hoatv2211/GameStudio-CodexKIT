@@ -19,7 +19,7 @@ import { ScheduledTaskDialog, type ScheduledTaskDialogCopy, type ScheduledTaskDi
 import { ScheduledTasksPanel, type ScheduledTasksCopy } from './panels/ScheduledTasksPanel';
 import { SettingsPanel, type SettingsCopy } from './panels/SettingsPanel';
 import { seedComposerRoleDraft } from './panels/Composer';
-import type { ProviderRuntimeContext } from './panels/RuntimeSelector';
+import type { ProviderRuntimeContext, ProviderSessionCredential } from './panels/RuntimeSelector';
 import { createLatestRequestGate, projectExpertRoles, projectScheduledTasks, type ScheduleProjectionCopy } from './rendererProjections';
 import { useStudioStore } from './studio/store';
 import { MilestonesPanel } from './features/milestones/MilestonesPanel';
@@ -90,6 +90,9 @@ export function App() {
   const [activePacket, setActivePacket] = useState<WorkPacket | null>(null);
   const [workflowPacketDraft, setWorkflowPacketDraft] = useState<WorkPacketDraftSeed | null>(null);
   const [providerRuntimeContext, setProviderRuntimeContext] = useState<ProviderRuntimeContext>({ providerId: '', endpoint: '', model: '', credential: '' });
+  // Credentials are deliberately held only in renderer memory. They bridge
+  // Settings and the task surface without ever entering workspace/session JSON.
+  const [providerSessionCredentials, setProviderSessionCredentials] = useState<ProviderSessionCredential[]>([]);
   const [expertRoles, setExpertRoles] = useState<ExpertRoleProjection[]>([]);
   const [expertRolesStatus, setExpertRolesStatus] = useState<CatalogStatus>('loading');
   const [scheduledTasks, setScheduledTasks] = useState<ScheduledTaskView[]>([]);
@@ -405,6 +408,64 @@ export function App() {
     return saved;
   }
 
+  function rememberProviderCredential(context: ProviderSessionCredential) {
+    if (!context.credential) {
+      setProviderSessionCredentials((current) => current.filter((entry) => (
+        context.providerId
+          ? entry.providerId !== context.providerId
+          : entry.endpoint !== context.endpoint || entry.model !== context.model
+      )));
+      return;
+    }
+    setProviderSessionCredentials((current) => [
+      context,
+      ...current.filter((entry) => context.providerId
+        ? entry.providerId !== context.providerId
+        : entry.endpoint !== context.endpoint || entry.model !== context.model),
+    ]);
+  }
+
+  const handleProviderContextChange = useCallback((context: ProviderRuntimeContext) => {
+    setProviderRuntimeContext(context);
+    rememberProviderCredential(context);
+  }, []);
+
+  const probeProvider = useCallback(async (request: Parameters<typeof bridge.probeProvider>[0]) => {
+    const result = await bridge.probeProvider(request);
+    const provider = workspace.providers.find((entry) => entry.baseUrl === request.baseUrl && entry.model === request.model);
+    if (request.credential && result.status !== 'failed') {
+      rememberProviderCredential({
+        providerId: provider?.id ?? '',
+        endpoint: request.baseUrl,
+        model: request.model,
+        credential: request.credential,
+      });
+    }
+    return result;
+  }, [workspace.providers]);
+
+  function providerRequestContext(context?: ProviderRuntimeContext): ProviderSessionCredential | undefined {
+    const selected = context?.providerId
+      ? workspace.providers.find((entry) => entry.id === context.providerId)
+      : workspace.providers[0];
+    if (!selected) return undefined;
+    const matchesContext = context?.providerId === selected.id
+      && context.endpoint === selected.baseUrl;
+    const model = matchesContext && context?.model ? context.model : selected.model;
+    const remembered = providerSessionCredentials.find((entry) => (
+      entry.endpoint === selected.baseUrl
+      && entry.model === model
+      && (!entry.providerId || entry.providerId === selected.id)
+      && entry.credential
+    ));
+    return {
+      providerId: selected.id,
+      endpoint: selected.baseUrl,
+      model,
+      credential: matchesContext && context?.credential ? context.credential : (remembered?.credential ?? ''),
+    };
+  }
+
   async function createScheduledTask(request: Parameters<typeof bridge.createScheduledTask>[0]) {
     try {
       const created = await bridge.createScheduledTask(request);
@@ -573,6 +634,8 @@ export function App() {
     const runtime = store.state.runtime;
     const runtimeInfo = runtimes.find((item) => item.id === runtime);
     if (!runtimeInfo || runtimeInfo.status === 'unavailable' || runtime === 'hermes') throw new Error('runtime_unavailable');
+    const provider = runtime === 'openai-compatible' ? providerRequestContext(submission.providerContext) : undefined;
+    if (runtime === 'openai-compatible' && !provider) throw new Error('provider_not_configured');
     sendLockedRef.current = true;
     const requestGeneration = eventGenerationRef.current + 1;
     eventGenerationRef.current = requestGeneration;
@@ -599,7 +662,6 @@ export function App() {
         sessionId: session.id,
         message: { id: `user:${generation}:${Date.now()}`, role: 'user', content: submission.prompt, timestamp: new Date().toISOString() },
       });
-      const provider = runtime === 'openai-compatible' ? submission.providerContext : undefined;
       const request = createStartTaskRequest({
         sessionId: session.id,
         prompt: submission.prompt,
@@ -726,7 +788,7 @@ export function App() {
       );
     }
     if (activeView === 'settings') {
-      return <SettingsPanel settings={settings} runtimes={runtimes} providers={workspace.providers} projects={workspace.projects} native={runtimeMode === 'native'} onSave={saveSettings} onSaveProvider={saveProvider} onProbeProvider={bridge.probeProvider} onProbeMcp={bridge.probeMcp} copy={settingsCopy} />;
+      return <SettingsPanel settings={settings} runtimes={runtimes} providers={workspace.providers} projects={workspace.projects} native={runtimeMode === 'native'} onSave={saveSettings} onSaveProvider={saveProvider} onProbeProvider={probeProvider} onProbeMcp={bridge.probeMcp} copy={settingsCopy} />;
     }
     if (activeView === 'backend') {
       return <BackendPanel />;
@@ -824,6 +886,7 @@ export function App() {
         runtime={store.state.runtime}
         runtimes={runtimes}
         providers={workspace.providers}
+        sessionCredentials={providerSessionCredentials}
         messages={activeSession ? (store.state.messagesBySession[activeSession.id] ?? []) : []}
         taskStatus={taskStatus}
         task={activeTask}
@@ -835,7 +898,7 @@ export function App() {
         onSkills={() => undefined}
         onContext={() => store.dispatch({ type: 'right_pane_tab_changed', tab: 'files' })}
         onPreparePacket={setWorkflowPacketDraft}
-              onProviderContextChange={setProviderRuntimeContext}
+        onProviderContextChange={handleProviderContextChange}
             />
           </div>
         </div>

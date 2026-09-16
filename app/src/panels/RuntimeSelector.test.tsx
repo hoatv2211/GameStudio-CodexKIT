@@ -51,6 +51,27 @@ describe('RuntimeSelector', () => {
     });
   });
 
+  it('hydrates a credential validated in Settings for the current app session', async () => {
+    const onProviderContextChange = vi.fn();
+    render(
+      <I18nProvider bridge={{ loadWorkspace: vi.fn().mockResolvedValue({ schemaVersion: 2, settings, providers, projects: [], ideas: [] }), updateSettings: vi.fn() }} initialLocale="en-US">
+        <RuntimeSelector
+          value="openai-compatible"
+          runtimes={runtimes}
+          providers={providers}
+          sessionCredentials={[{ providerId: 'provider-1', endpoint: providers[0].baseUrl, model: providers[0].model, credential: 'session-secret' }]}
+          disabled={false}
+          onChange={vi.fn()}
+          onProviderContextChange={onProviderContextChange}
+        />
+      </I18nProvider>,
+    );
+
+    await (await screen.findByRole('button', { name: 'Edit provider connection' })).click();
+    expect(await screen.findByLabelText('Session credential')).toHaveValue('session-secret');
+    expect(onProviderContextChange).toHaveBeenLastCalledWith(expect.objectContaining({ credential: 'session-secret' }));
+  });
+
   it('collapses configured provider fields into a readable connection summary', async () => {
     const user = await renderSelector();
 
