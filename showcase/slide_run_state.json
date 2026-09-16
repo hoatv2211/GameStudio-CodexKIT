@@ -1,0 +1,20 @@
+{
+  "deck_name": "mostudio-kit-showcase",
+  "approved_sample": "slide_01",
+  "selected_backend": "Codex built-in image-generation tool",
+  "status": "recorded",
+  "slides": {
+    "slide_01": "accepted",
+    "slide_02": "recorded",
+    "slide_03": "recorded",
+    "slide_04": "recorded",
+    "slide_05": "recorded",
+    "slide_06": "recorded",
+    "slide_07": "recorded",
+    "slide_08": "recorded",
+    "slide_09": "recorded",
+    "slide_10": "recorded",
+    "slide_11": "recorded",
+    "slide_12": "recorded"
+  }
+}

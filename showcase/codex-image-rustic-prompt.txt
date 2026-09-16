@@ -1,0 +1,35 @@
+Create a revised image-based presentation slide using the existing slide at `showcase/slide-01-origin-story.png` as CONTENT reference. Save the new final image as `showcase/slide-01-origin-story-rustic.png`.
+
+You MUST use an actual image-generation/editing capability available to Codex. Do not create SVG/HTML/CSS/Pillow/Canvas/local-drawing substitutes. Do not overwrite the existing image.
+
+The user wants the design to feel more "mộc mạc": warmer, more personal, handcrafted, and approachable — while still professional and suitable for a technical project showcase.
+
+CHANGE THE VISUAL SYSTEM:
+- Replace the glossy futuristic cyber/AI dashboard style with a warm handcrafted technical-storytelling style.
+- Use a warm off-white / natural paper texture background, with subtle fibers and soft imperfections.
+- Palette: charcoal ink, muted forest green, earthy terracotta, ochre/golden accent, and restrained desaturated blue.
+- Use hand-drawn technical lines, imperfect marker/ink connectors, lightly sketched icons, paper-note cards, and subtle taped or pinned-paper details.
+- Typography should feel editorial and human: strong dark headline, clean readable body, modest handwritten accent only for tiny annotations. Avoid cartoonish fonts.
+- Make it feel like the founder mapped the MMORPG architecture on a studio notebook or design wall.
+- Keep generous whitespace. Avoid neon, glowing effects, glass cards, world-map grid, holographic sphere, sci-fi HUD, glossy 3D, excessive shadows, and corporate dashboard styling.
+
+CONTENT AND COMPOSITION:
+- Eyebrow: "KHỞI ĐẦU TỪ MỘT DỰ ÁN MMORPG"
+- Headline, left side: "Một thế giới game.\nNhiều repository.\nNhiều chuyên môn."
+- Supporting copy: "Một thay đổi gameplay có thể đi xuyên qua toàn bộ hệ thống — từ trải nghiệm người chơi đến logic máy chủ và dữ liệu vận hành."
+- Right side: a central hand-drawn circle/card labeled "MMORPG PROJECT", connected like a studio systems sketch to four distinct paper cards:
+  - "CLIENT" / "UI · Gameplay · Input"
+  - "SERVICES" / "Login · Account · Gateway"
+  - "SERVER" / "Authority · Logic · State"
+  - "DATA" / "Config · Database · Migration"
+- Use minimal hand-sketched line icons for monitor, connected services, server rack, and database.
+- Bottom highlighted insight on a pale ochre note/card: "Vấn đề đầu tiên không phải là viết code — mà là biết thay đổi thuộc repo nào, cần chuyên gia nào và phải kiểm chứng ra sao."
+- Subtle small label: "MOStudio Kit — Origin Story"
+
+QUALITY:
+- Correct all Vietnamese diacritics.
+- Keep all text crisp and legible at presentation distance.
+- Full-bleed landscape 16:9 slide.
+- Preserve the information hierarchy of the original but redesign the visual identity substantially.
+
+After generation, verify the output exists, is a valid PNG, and report its absolute path, dimensions, and byte size. Modify nothing outside `showcase/`.

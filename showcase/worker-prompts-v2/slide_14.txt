@@ -1,0 +1,24 @@
+You are generating a real image asset, not coding. Work in D:/2026/GameStudio-CodexKIT.
+
+Read showcase/prompts_v2/slide_14.json completely and follow its prompt exactly. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as a style-only reference. Use Codex's actual built-in image-generation capability via codex exec; do not use SVG, HTML, CSS, Pillow, Canvas, local drawing, or any substitute.
+
+Generate one polished Vietnamese 16:9 full-slide PNG for slide 14 and save it exactly at:
+D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_14.png
+
+The slide title is: Case study thật: localization trên Unity MMORPG.
+Create a historical field-notes spread with Run 1 and Run 2 columns, green Verified tabs, amber BLOCKED notes, and a visible small label: Historical dogfood evidence — not a fresh run.
+Render these exact readable labels and evidence:
+- Unity 6 WebGL
+- Lua gameplay
+- 205 passed · 2 skipped
+- Han=0 · placeholder=0 · overflow=0
+- 32/32 IDs
+- 10/10 focused · 34/34 combined
+- preferred width 150 / widget 160
+- BLOCKED: play-mode re-audit
+- BLOCKED: strict doctor
+Also show: Nhiều session cùng worktree.; Fixes đi qua owning pipelines.; Blocker được giữ nguyên khi evidence không tồn tại.
+
+Use the approved warm handcrafted technical storytelling / natural off-white studio-notebook style with charcoal ink, muted forest green, terracotta, ochre, restrained desaturated blue, hand-drawn technical lines, taped paper cards, generous whitespace and professional founder-led hierarchy. Vietnamese diacritics must be correct and text readable at presentation distance. Keep this explicitly historical and do not imply a fresh run. No watermark, no slide number, no neon, sci-fi HUD, glassmorphism, glossy 3D, generic corporate dashboard, or childish styling.
+
+After generation, verify the PNG exists, dimensions, and byte size. Do not overwrite an existing output; if it exists, stop without modifying it. Do not modify anything outside showcase/candidates_v2 and showcase/worker-prompts-v2.

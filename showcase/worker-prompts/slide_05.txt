@@ -1,0 +1,16 @@
+You are generating exactly one final presentation slide image. Use the Codex CLI built-in ACTUAL image-generation capability (the real image generation tool/backend), not local drawing and not programmatic rendering. Do NOT create any SVG, HTML, CSS, Canvas, Pillow, ImageMagick, matplotlib, or other substitute. If actual image generation is unavailable, report the blocker and do not fake an output.
+
+Read and follow this source prompt exactly:
+D:/2026/GameStudio-CodexKIT/showcase/prompts/slide_05.json
+
+Inspect this approved style reference image before generation and use it as STYLE-ONLY guidance; do not copy its exact layout:
+D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png
+
+Style cues visible in the approved reference: warm natural off-white fibrous paper; subtle imperfections; flat diffuse lighting; bold charcoal/near-black editorial sans typography; forest green, terracotta, ochre, and restrained dusty blue accents; hand-inked technical lines and icons; deckled/torn paper cards held by matte tape; generous whitespace; imperfect charcoal borders; restrained marker/paint underlines. Professional founder-led studio notebook, never childish. No neon, HUD, glass, glossy 3D, corporate dashboard, watermark, logo, or slide number.
+
+Generate a single 16:9 full-slide PNG matching all content, Vietnamese text, evidence semantics, layout role, constraints, and exact title/key-point wording in the JSON. Ensure correct Vietnamese diacritics and presentation-readable type with no overlap/truncation. Preserve the requested catalog-wall metrics 52, 24, 7, seven understated paper tabs, and the small Codex–Hermes Agent bridge sharing one source of truth.
+
+Save the generated final image DIRECTLY to this exact path:
+D:/2026/GameStudio-CodexKIT/showcase/candidates/slide_05.png
+
+Do not modify any other project file. The only permitted final artifact is that PNG. You may use the built-in image generation tool's own transient operations, but do not leave any substitute/source rendering files. After generation, verify the exact PNG exists and report which actual image-generation backend/tool was used.

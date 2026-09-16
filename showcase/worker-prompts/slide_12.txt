@@ -1,0 +1,16 @@
+You are generating exactly one final presentation slide image. Use the Codex CLI built-in ACTUAL image-generation capability (the real image generation tool/backend), not local drawing and not programmatic rendering. Do NOT create any SVG, HTML, CSS, Canvas, Pillow, ImageMagick, matplotlib, or other substitute. If actual image generation is unavailable, report the blocker and do not fake an output.
+
+Read and follow this source prompt exactly, as UTF-8:
+D:/2026/GameStudio-CodexKIT/showcase/prompts/slide_12.json
+
+Inspect this approved style reference image before generation and use it as STYLE-ONLY guidance; do not copy its exact layout:
+D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png
+
+Style cues: warm natural off-white fibrous paper; subtle imperfections; flat diffuse lighting; bold charcoal editorial sans typography; forest green, terracotta, ochre, restrained dusty blue; hand-inked technical lines/icons; deckled/torn paper cards with matte tape; generous whitespace; imperfect ink borders and marker underlines. Professional founder-led studio notebook, never childish. No neon, HUD, glass, glossy 3D, corporate dashboard, watermark, unrelated logo, or slide number.
+
+Generate one 16:9 full-slide PNG matching all content, Vietnamese text, evidence semantics, layout role, constraints, and exact title/key-point/closing-quote wording in the JSON. Ensure correct Vietnamese diacritics and presentation-readable type with no overlap/truncation. Preserve the requested closing composition: left concise paper prompt template containing Repository, Goal, Scope, Protected paths, Evidence; right branching route to specialists ending at a prominent evidence stamp; include the exact repository URL and confident final quote.
+
+Save the generated final image DIRECTLY to this exact path:
+D:/2026/GameStudio-CodexKIT/showcase/candidates/slide_12.png
+
+Do not modify any other project file. The only permitted final artifact is that PNG. Built-in image generation may save transiently under CODEX_HOME; copy the selected generated PNG to the exact destination. Do not leave substitute/source rendering files. Verify the exact PNG exists and report the actual image-generation backend/tool used.

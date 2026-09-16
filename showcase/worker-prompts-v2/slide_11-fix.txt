@@ -1,0 +1,18 @@
+Regenerate slide 11 using actual Codex image generation. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as rustic style reference. Save final PNG exactly to D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_11-fixed.png. Do not use SVG/HTML/Pillow/local drawing.
+
+Vietnamese 16:9 slide. Title: `Ví dụ đa repo: lỗi mua vật phẩm`. Warm paper, hand-drawn studio notebook style.
+
+Left prompt sheet must preserve these exact lines and wording:
+Project: MyMMO gồm Client/, Services/, Server/ và Data/.
+Goal: tìm nguyên nhân người chơi bị trừ tiền nhưng không nhận vật phẩm.
+Readable scope: shop client, gateway transaction, server inventory, item configuration và transaction logs.
+Writable scope: none trong lượt điều tra đầu tiên.
+Return: timeline, contract mismatch, ranked root cause, regression checks và rollback plan.
+
+Right side must show four repo cards around the incident `Đã trừ tiền → thiếu vật phẩm`:
+Client — kiểm tra request, UI state và retry.
+Services — kiểm tra gateway/idempotency.
+Server — kiểm tra authority và inventory mutation.
+Data — kiểm tra transaction và item configuration.
+
+Strict constraints: keep the exact phrase `item configuration` in both the Readable scope and Data card. Correct Vietnamese diacritics. Text readable and not truncated. No watermark, slide number, neon, sci-fi HUD, glassmorphism or glossy dashboard. Verify output path, dimensions and bytes.

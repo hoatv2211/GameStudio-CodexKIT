@@ -1,0 +1,18 @@
+You are generating ONE image asset for a PowerPoint deck. Use the Codex CLI's ACTUAL BUILT-IN IMAGE GENERATION CAPABILITY now. Do not create an SVG, HTML, Pillow, canvas, screenshot, 9Router/API call, or any locally/programmatically drawn substitute. Generate the image directly and save/copy the generated raster output as exactly:
+D:\2026\GameStudio-CodexKIT\showcase\candidates\slide_07.png
+
+Use this approved style-only reference image before generation:
+D:\2026\GameStudio-CodexKIT\showcase\origin_image\slide_01.png
+Inspect it and match its rustic technical studio-notebook identity, but do not copy its layout. Style: 16:9 full-slide; warm natural off-white fibrous paper; charcoal ink; muted forest green, earthy terracotta, ochre, restrained desaturated blue; hand-drawn technical marks and lightly sketched icons; torn/taped paper cards; generous whitespace; crisp editorial hierarchy; professional founder-led, never childish. Bold dark charcoal Vietnamese typography with correct diacritics. No neon, sci-fi HUD, glass cards, glossy 3D, corporate dashboard, watermark, unrelated logo, or slide number.
+
+Create a full 16:9 PowerPoint slide in Vietnamese titled exactly: “Tin cậy là trạng thái rõ ràng”
+
+Composition: four distinct stamped torn-paper cards in a balanced 2x2 evidence board. Each card has a restrained color identity and one plain explanation. BLOCKED must look valid, deliberate, and informative—not like an alarming failure warning. Keep generous whitespace, no overlap, no truncation.
+
+Render this content exactly and legibly:
+- “Verified — có lệnh, exit code và artifact.”
+- “Snapshot — đúng tại một thời điểm hoặc dự án cụ thể.”
+- “Unverified — chưa đủ bằng chứng để kết luận.”
+- “BLOCKED — thiếu điều kiện cần; không bao giờ biến thành PASS.”
+
+Preserve labels exactly: Verified, Snapshot, Unverified, BLOCKED. Do not imply roadmap/historical evidence is a current PASS. Do not render a slide number. Output only the requested PNG at the exact path. After generation, verify it exists and is a valid PNG.

@@ -1,0 +1,18 @@
+You are generating ONE image asset for a PowerPoint deck. Use the Codex CLI's ACTUAL BUILT-IN IMAGE GENERATION CAPABILITY now. Do not create an SVG, HTML, Pillow, canvas, screenshot, or any locally/programmatically drawn substitute. Generate the image directly and save it as exactly:
+D:\2026\GameStudio-CodexKIT\showcase\candidates\slide_06.png
+
+Use this approved style-only reference image before generation:
+D:\2026\GameStudio-CodexKIT\showcase\origin_image\slide_01.png
+Inspect it and match its approved rustic technical studio-notebook identity, but do not copy its layout. Reference style: 16:9 full-slide, warm natural off-white paper with subtle fibers and imperfections; charcoal ink; muted forest green, earthy terracotta, ochre, restrained desaturated blue; hand-drawn technical lines and lightly sketched icons; torn/taped paper cards; generous whitespace; crisp editorial hierarchy; professional founder-led, never childish. Use bold dark charcoal Vietnamese typography with correct diacritics. No neon, sci-fi HUD, glass cards, glossy 3D, corporate dashboard, watermark, unrelated logo, or slide number.
+
+Create a full 16:9 PowerPoint slide in Vietnamese titled exactly: “Một yêu cầu đi qua ba tầng kiểm soát”
+
+Composition: vary the approved sample layout. Make three large handcrafted stations connected by one clear hand-drawn path: (1) Task Packet with labels READY / AMBIGUOUS / BLOCKED, (2) Canonical Workflow with bounded execution/review, (3) Evidence Card with PASS / BLOCKED / FAIL. Add a visibly crossed-out shortcut showing the router cannot fabricate runtime success. Keep generous whitespace, no overlap, no truncation.
+
+Render these key points exactly and legibly:
+- “Task packet chọn workflow hẹp nhất.”
+- “Chỉ canonical workflow mới thực thi hoặc review.”
+- “Evidence card ghi kết quả runtime dựa trên quan sát.”
+- “Router không được tự tạo thành công.”
+
+Preserve honest evidence labels. This slide must communicate: “Một prompt để mở đúng chuyên môn — bằng chứng để biết điều gì thực sự đã xảy ra.” Do not render a slide number. Output only the requested PNG at the exact path. After generation, verify the file exists and is a valid PNG.

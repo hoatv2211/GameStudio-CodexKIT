@@ -1,0 +1,23 @@
+You are generating ONE image asset for a PowerPoint deck. Use the Codex CLI's ACTUAL BUILT-IN IMAGE GENERATION CAPABILITY now. Do not create an SVG, HTML, Pillow, canvas, screenshot, 9Router/API call, or any locally/programmatically drawn substitute. Generate the image directly and save/copy the generated raster output as exactly:
+D:\2026\GameStudio-CodexKIT\showcase\candidates\slide_08.png
+
+Use this approved style-only reference image before generation:
+D:\2026\GameStudio-CodexKIT\showcase\origin_image\slide_01.png
+Inspect it and match its rustic technical studio-notebook identity, but do not copy its layout. Style: 16:9 full-slide; warm natural off-white fibrous paper; charcoal ink; muted forest green, earthy terracotta, ochre, restrained desaturated blue; hand-drawn technical marks and lightly sketched icons; torn/taped layered paper; generous whitespace; crisp editorial hierarchy; professional founder-led, never childish. Bold dark charcoal Vietnamese typography with correct diacritics. No neon, sci-fi HUD, glass cards, glossy 3D, corporate dashboard, watermark, unrelated logo, or slide number.
+
+Create a full 16:9 PowerPoint slide in Vietnamese titled exactly: “Quyền sửa tăng theo mức rủi ro”
+
+Composition: a rising staircase made from layered handcrafted paper, moving left-to-right/upward through four levels:
+1. “Read-only” / “Observe”
+2. “Low risk” / “Diff + Verify”
+3. “Medium risk” / “Scope + Backup + Restore + Reviewer”
+4. “High risk” / “Explicit Approval + Dry-run Evidence”
+Include small hand-sketched icons and a clear deliberate boundary/gate before High risk. Keep generous whitespace, clear hierarchy, no overlap, no truncation.
+
+Render these supporting points exactly and legibly:
+- “Read-only được ưu tiên trước.”
+- “Low risk cần diff và verification.”
+- “Medium risk cần backup/manifest, restore path và reviewer.”
+- “High risk và hành động nhạy cảm cần phê duyệt rõ ràng.”
+
+Preserve risk escalation honestly. Do not render a slide number. Output only the requested PNG at the exact path. After generation, verify it exists and is a valid PNG.

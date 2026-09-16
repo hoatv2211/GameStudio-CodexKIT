@@ -1,0 +1,14 @@
+Regenerate slide 06 using actual Codex image generation. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as rustic style reference. Save final PNG exactly to D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_06-fixed.png. Do not use SVG/HTML/Pillow/local drawing.
+
+Vietnamese 16:9 slide. Title: "Cài đặt cho Codex App / CLI". Warm natural paper, hand-drawn technical editorial style matching reference.
+
+Show exactly three numbered steps:
+1) A terminal card containing BOTH exact command lines, each fully visible and unmodified:
+   codex plugin marketplace add hoatv2211/GameStudio-CodexKIT
+   codex
+2) A hand-drawn Codex panel showing exact text `/plugins`, then marketplace card `MOStudio Kit`, caption: `Mở /plugins và cài MOStudio Kit.`
+3) New-session panel, caption: `Bắt đầu session mới sau khi cài.`
+
+Bottom callout exact text: `Không cần clone repository để sử dụng thông thường.`
+
+Strict constraints: commands must be exact, including hoatv2211 spelling, slash, hyphen and capitalization. No truncation. Correct Vietnamese diacritics. No watermark, slide number, neon, sci-fi HUD, glassmorphism or glossy dashboard. Verify output path, dimensions and bytes.

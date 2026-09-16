@@ -1,0 +1,16 @@
+You are generating exactly one final presentation slide image. Use the Codex CLI built-in ACTUAL image-generation capability (the real image generation tool/backend), not local drawing and not programmatic rendering. Do NOT create any SVG, HTML, CSS, Canvas, Pillow, ImageMagick, matplotlib, or other substitute. If actual image generation is unavailable, report the blocker and do not fake an output.
+
+Read and follow this source prompt exactly, as UTF-8:
+D:/2026/GameStudio-CodexKIT/showcase/prompts/slide_11.json
+
+Inspect this approved style reference image before generation and use it as STYLE-ONLY guidance; do not copy its exact layout:
+D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png
+
+Style cues: warm natural off-white fibrous paper; subtle imperfections; flat diffuse lighting; bold charcoal editorial sans typography; forest green, terracotta, ochre, restrained dusty blue; hand-inked technical lines/icons; deckled or torn paper cards with matte tape; generous whitespace; imperfect ink borders and marker underlines. Professional founder-led studio notebook, never childish. No neon, HUD, glass, glossy 3D, corporate dashboard, watermark, logo, or slide number.
+
+Generate a single 16:9 full-slide PNG matching all content, Vietnamese text, evidence semantics, layout role, constraints, and exact title/key-point wording in the JSON. Ensure correct Vietnamese diacritics and presentation-readable type with no overlap/truncation. Preserve the requested six-frame hand-drawn storyboard and the lower strip separating Implemented evidence from Approved direction, so roadmap is visually distinct from verified capability.
+
+Save the generated final image DIRECTLY to this exact path:
+D:/2026/GameStudio-CodexKIT/showcase/candidates/slide_11.png
+
+Do not modify any other project file. The only permitted final artifact is that PNG. Built-in image generation may save transiently under CODEX_HOME; copy the selected generated PNG to the exact destination. Do not leave substitute/source rendering files. Verify the exact PNG exists and report the actual image-generation backend/tool used.

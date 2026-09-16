@@ -1,0 +1,23 @@
+You are generating a real image asset, not coding. Work in D:/2026/GameStudio-CodexKIT.
+
+Read showcase/prompts_v2/slide_12.json completely and follow its prompt exactly. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as a style-only reference. Use Codex's actual built-in image-generation capability via codex exec; do not use SVG, HTML, CSS, Pillow, Canvas, local drawing, or any substitute.
+
+Generate one polished Vietnamese 16:9 full-slide PNG for slide 12 and save it exactly at:
+D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_12.png
+
+The slide title is: Router biến prompt thành work packets.
+Composition: one prompt at top splits into four bounded paper work packets A–D, then converges to an Integrator. The packets must clearly and legibly show:
+- Packet A — Client request / UI state
+- Packet B — Gateway transaction / idempotency
+- Packet C — Server inventory authority
+- Packet D — Data/config consistency
+- owner
+- exact paths
+- do-not-touch
+- artifact
+- verification
+Show key points: Mỗi packet có owner và scope.; Read-only trước, mutation sau.; Integrator chỉ đề xuất sửa khi evidence hội tụ.
+
+Use the approved warm handcrafted technical storytelling / natural off-white studio-notebook style with charcoal ink, muted forest green, terracotta, ochre, restrained desaturated blue, hand-drawn technical lines, taped paper cards, generous whitespace and professional founder-led hierarchy. Vietnamese diacritics must be correct and text readable at presentation distance. No watermark, no slide number, no neon, sci-fi HUD, glassmorphism, glossy 3D, generic corporate dashboard, or childish styling.
+
+After generation, verify the PNG exists, dimensions, and byte size. Do not overwrite an existing output; if it exists, stop without modifying it. Do not modify anything outside showcase/candidates_v2 and showcase/worker-prompts-v2.

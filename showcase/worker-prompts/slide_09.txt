@@ -1,0 +1,18 @@
+You are generating ONE image asset for a PowerPoint deck. Use the Codex CLI's ACTUAL BUILT-IN IMAGE GENERATION CAPABILITY now. Do not create an SVG, HTML, Pillow, canvas, screenshot, 9Router/API call, or any locally/programmatically drawn substitute. Generate the image directly and save/copy the generated raster output as exactly:
+D:\2026\GameStudio-CodexKIT\showcase\candidates\slide_09.png
+
+Use this approved style-only reference image before generation:
+D:\2026\GameStudio-CodexKIT\showcase\origin_image\slide_01.png
+Inspect it and match its rustic technical studio-notebook identity, but do not copy its layout. Style: 16:9 full-slide; warm natural off-white fibrous paper; charcoal ink; muted forest green, earthy terracotta, ochre, restrained desaturated blue; hand-drawn technical marks and lightly sketched icons; torn/taped paper cards; generous whitespace; crisp editorial hierarchy; professional founder-led, never childish. Bold dark charcoal Vietnamese typography with correct diacritics. No neon, sci-fi HUD, glass cards, glossy 3D, corporate dashboard, watermark, unrelated logo, or slide number.
+
+Create a full 16:9 PowerPoint slide in Vietnamese titled exactly: “Dogfood trên một Unity MMORPG thật”
+
+Composition: a workshop field-notes spread with two clear columns titled “Run 1” and “Run 2”. Use green “Verified” tabs for observed historical case-study results. At the bottom, include two amber “BLOCKED” notes. Include compact numeric callouts while remaining handcrafted—not a glossy dashboard. Keep generous whitespace, no overlap, no truncation.
+
+Render these facts exactly and legibly:
+- “Run 1: 205 passed, 2 skipped; capture ghi Han=0, placeholder=0, overflow=0.”
+- “Run 2: batch 32/32 IDs; sanitizer 10/10 focused, 34/34 combined.”
+- “Overflow: preferred width 150 trong widget 160.”
+- “Play-mode re-audit và strict doctor vẫn BLOCKED.”
+
+Important evidence framing: this is historical dogfood evidence from a case study, not a fresh run in this deck. Do not present missing runtime as PASS. Make the two BLOCKED notes valid, deliberate states. Do not render a slide number. Output only the requested PNG at the exact path. After generation, verify it exists and is a valid PNG.

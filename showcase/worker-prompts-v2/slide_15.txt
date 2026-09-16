@@ -1,0 +1,13 @@
+You are generating a real image asset, not coding. Work in D:/2026/GameStudio-CodexKIT.
+
+Read showcase/prompts_v2/slide_15.json completely and follow its prompt exactly. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as a style-only reference. Use Codex's actual image-generation capability; do not use SVG, HTML, CSS, Pillow, Canvas, local drawing, or any substitute.
+
+Generate one polished Vietnamese 16:9 full-slide PNG for slide 15 and save it exactly at:
+D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_15.png
+
+The slide title is: Evidence và quyền sửa là hai contract bắt buộc
+Create a trust-and-safety composition in the approved rustic technical studio-notebook style: four evidence stamps beside a rising risk staircase. The four stamps must read exactly: Verified, Snapshot, Unverified, BLOCKED. The staircase levels must read exactly: Read-only, Diff + Verify, Backup + Restore + Reviewer, Explicit Approval + Dry-run Evidence. Make BLOCKED valid and deliberate, not a failure. Include these exact key points with correct Vietnamese diacritics: Evidence nói điều gì đã quan sát. / Risk gate nói agent được làm đến đâu. / Thiếu điều kiện là BLOCKED, không phải PASS.
+
+Use natural off-white paper with subtle fibers and imperfections, charcoal ink, muted forest green, earthy terracotta, ochre, and restrained desaturated blue; hand-drawn technical lines, lightly sketched icons, taped paper cards, generous whitespace, professional founder-led editorial hierarchy. Vary the layout from adjacent slides; do not repeat a generic dashboard. Exact text must be presentation-readable, no overlap, no watermark, no slide number. Avoid neon, sci-fi HUD, glassmorphism, glossy 3D, corporate dashboard, childish styling. Distinguish evidence labels clearly and never imply missing conditions are PASS.
+
+After generation, verify the PNG exists, dimensions, and byte size. Return the exact path, backend used, and QA note. Do not modify anything outside showcase/candidates_v2 and showcase/worker-prompts-v2.

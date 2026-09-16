@@ -1,0 +1,21 @@
+You are generating a real image asset, not coding. Work in D:/2026/GameStudio-CodexKIT.
+
+Read showcase/prompts_v2/slide_13.json completely and follow its prompt exactly. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as a style reference. Use Codex's actual image-generation capability; do not use SVG, HTML, CSS, Pillow, Canvas, local drawing, or any substitute.
+
+Generate one polished Vietnamese 16:9 full-slide PNG for slide 13 and save it exactly at:
+D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_13.png
+
+The slide title is: Đầu ra người dùng thực sự nhận được.
+It must clearly show these output artifacts in the approved rustic studio-notebook style:
+- Selected workflow
+- Ranked findings
+- Commands + exit codes
+- Diff / mutation plan
+- Tests + artifacts
+- Verified · Snapshot · Unverified · BLOCKED
+- Restore / rollback path
+- Next action
+
+Ensure Vietnamese diacritics are correct, text is readable at presentation distance, no watermark, no slide number, no neon/sci-fi HUD/glassmorphism/glossy 3D/corporate dashboard.
+
+After generation, verify the PNG exists, dimensions, and byte size. Return the exact path, backend used, and QA note. Do not modify anything outside showcase/candidates_v2 and showcase/worker-prompts-v2.

@@ -1,0 +1,86 @@
+{
+  "slide_number": 15,
+  "title": "Evidence và quyền sửa là hai contract bắt buộc",
+  "out": "origin_image_v2/slide_15.png",
+  "input_images": [
+    {
+      "path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+      "role": "approved rustic sample; style-only reference"
+    }
+  ],
+  "sample_generation_method": {
+    "backend_used": "Codex built-in image-generation tool",
+    "tool_name": "Codex image generation capability via codex exec",
+    "mode": "generate with approved sample as style reference",
+    "model_config": "built-in default; exact image model not exposed",
+    "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+    "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+    "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+    "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+  },
+  "prompt": {
+    "type": "16:9 full-slide PowerPoint image",
+    "language": "Vietnamese",
+    "canvas": {
+      "aspect_ratio": "16:9",
+      "use_full_canvas": true,
+      "slide_number": "do not render"
+    },
+    "style": {
+      "name": "Mộc mạc kỹ thuật / studio notebook",
+      "reference_image": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+      "visual_direction": "Warm handcrafted technical storytelling on natural off-white paper, subtle fibers and imperfections, charcoal ink, muted forest green, earthy terracotta, ochre and restrained desaturated blue. Hand-drawn technical lines, lightly sketched icons, taped paper cards, generous whitespace, editorial hierarchy. Professional and founder-led, never childish.",
+      "avoid": [
+        "neon",
+        "sci-fi HUD",
+        "glass cards",
+        "glossy 3D",
+        "corporate dashboard",
+        "repeated identical layouts",
+        "watermark",
+        "slide numbers"
+      ]
+    },
+    "deck_context": {
+      "source_summary": "MOStudio Kit originated from coordinating many repositories and senior disciplines in an MMORPG project. One natural-language goal should be routed to the narrowest appropriate role, subagent and skill; deeper workflows progressively load references, scripts and templates. The kit emphasizes evidence labels and escalating mutation gates. This v2 deck is a product walkthrough that explains origin, installation, project activation, prompt structure, routing, real multi-repo example, output artifacts, and historical dogfood evidence.",
+      "core_claim": "Một prompt để mở đúng chuyên môn — bằng chứng để biết điều gì thực sự đã xảy ra.",
+      "naming": {
+        "public_product": "MOStudio Kit",
+        "source_repository": "GameStudio-CodexKIT"
+      },
+      "evidence_rule": "Never turn roadmap, historical evidence or missing runtime into a current PASS. Distinguish Verified, Snapshot, Unverified and BLOCKED."
+    },
+    "layout": {
+      "role": "trust and safety",
+      "composition": "Four evidence stamps beside a rising risk staircase: Read-only, Diff + Verify, Backup + Restore + Reviewer, Explicit Approval + Dry-run Evidence. Make BLOCKED valid and deliberate.",
+      "variation_rule": "Keep style identity; vary layout by role; do not repeat adjacent layouts.",
+      "spacing": "Generous whitespace, exact readable text, no overlap."
+    },
+    "text": {
+      "title": "Evidence và quyền sửa là hai contract bắt buộc",
+      "exact_text": [
+        "Verified",
+        "Snapshot",
+        "Unverified",
+        "BLOCKED",
+        "Read-only",
+        "Diff + Verify",
+        "Backup + Restore + Reviewer",
+        "Explicit Approval + Dry-run Evidence"
+      ],
+      "key_points": [
+        "Evidence nói điều gì đã quan sát.",
+        "Risk gate nói agent được làm đến đâu.",
+        "Thiếu điều kiện là BLOCKED, không phải PASS."
+      ],
+      "text_quality": "Render Vietnamese exactly, with correct diacritics and presentation-readable sizing."
+    },
+    "local_context": "",
+    "constraints": [
+      "Use actual image generation only; no local SVG/HTML/Pillow/PPT rendering.",
+      "No watermark or slide number.",
+      "No neon, sci-fi HUD, glassmorphism, glossy 3D, or generic corporate dashboard.",
+      "Keep historical evidence, illustrative examples and roadmap explicitly distinguished."
+    ]
+  }
+}

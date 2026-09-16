@@ -1,0 +1,23 @@
+Create exactly one polished 16:9 slide image and save it as `showcase/slide-01-origin-story.png` inside this repository.
+
+You MUST use an actual image-generation capability/tool available to Codex (not SVG, HTML, CSS, Pillow, Canvas, or a locally drawn substitute). If no image-generation tool is available, report the blocker and do not fabricate the file.
+
+This is a Vietnamese technical project-showcase slide for MOStudio Kit.
+
+Visual direction: premium dark game-development and system-architecture aesthetic; midnight navy/charcoal background; subtle grid/network texture; luminous cyan/teal connections; restrained amber accent; modern editorial composition; spacious; credible senior-engineering tone. No stock photos, fantasy characters, fake logos, watermark, or page number.
+
+Exact visible content:
+- Eyebrow: "KHỞI ĐẦU TỪ MỘT DỰ ÁN MMORPG"
+- Headline: "Một thế giới game. Nhiều repository. Nhiều chuyên môn."
+- Supporting copy: "Một thay đổi gameplay có thể đi xuyên qua toàn bộ hệ thống — từ trải nghiệm người chơi đến logic máy chủ và dữ liệu vận hành."
+- Right-side system diagram with center node "MMORPG PROJECT", connected to:
+  - "CLIENT" / "UI · Gameplay · Input"
+  - "SERVICES" / "Login · Account · Gateway"
+  - "SERVER" / "Authority · Logic · State"
+  - "DATA" / "Config · Database · Migration"
+- Bottom insight: "Vấn đề đầu tiên không phải là viết code — mà là biết thay đổi thuộc repo nào, cần chuyên gia nào và phải kiểm chứng ra sao."
+- Subtle brand label: "MOStudio Kit — Origin Story"
+
+Use minimal line icons for the four repositories. Ensure Vietnamese diacritics are correct, text is crisp and legible at presentation distance, and the output is a full-bleed landscape slide.
+
+After generation, verify the file exists and report its absolute path and byte size. Do not modify any path outside `showcase/`.

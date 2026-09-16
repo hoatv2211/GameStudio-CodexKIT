@@ -1,0 +1,15 @@
+You are generating a real image asset, not coding. Work in D:/2026/GameStudio-CodexKIT.
+
+Read showcase/prompts_v2/slide_16.json completely and follow its prompt exactly. Use D:/2026/GameStudio-CodexKIT/showcase/origin_image_v2/slide_01.png only as a style-only reference. Use Codex's actual image-generation capability; do not use SVG, HTML, CSS, Pillow, Canvas, local drawing, or any substitute.
+
+Generate one polished Vietnamese 16:9 full-slide PNG for slide 16 and save it exactly at:
+D:/2026/GameStudio-CodexKIT/showcase/candidates_v2/slide_16.png
+
+The slide title is: Bắt đầu trong vài phút
+Create a final practical checklist on a warm paper board in the approved rustic technical studio-notebook style. Show a visual five-step path with hand-drawn technical icons and taped paper cards. The exact text must appear verbatim and remain presentation-readable: Codex hoặc Hermes Agent / Chạy install command / Mở session mới tại project / Dùng prompt template năm trường / Bắt đầu bằng read-only scope / github.com/hoatv2211/GameStudio-CodexKIT / Một prompt để mở đúng chuyên môn — bằng chứng để biết điều gì thực sự đã xảy ra.
+
+The five-step logic is: Chọn runtime. / Cài catalog. / Khai báo project và scope. / Mô tả outcome. / Kiểm tra evidence. Keep a clear closing quote and repository URL, with generous whitespace and a distinct closing-call-to-action layout unlike adjacent slides. Use natural off-white paper with subtle fibers and imperfections, charcoal ink, muted forest green, earthy terracotta, ochre, and restrained desaturated blue; hand-drawn lines, lightly sketched icons, paper cards, professional founder-led editorial hierarchy.
+
+No watermark or slide number. Avoid neon, sci-fi HUD, glassmorphism, glossy 3D, generic corporate dashboard, childish styling, and text overlap. Render Vietnamese diacritics exactly. Use actual image generation only.
+
+After generation, verify the PNG exists, dimensions, and byte size. Return the exact path, backend used, and QA note. Do not modify anything outside showcase/candidates_v2 and showcase/worker-prompts-v2.

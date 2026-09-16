@@ -1,0 +1,357 @@
+{
+  "deck_name": "mostudio-kit-walkthrough-v2",
+  "jobs": [
+    {
+      "slide_id": "slide_01",
+      "prompt_file": "prompts_v2/slide_01.json",
+      "final_output": "origin_image_v2/slide_01.png",
+      "status": "accepted",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_01.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_02",
+      "prompt_file": "prompts_v2/slide_02.json",
+      "final_output": "origin_image_v2/slide_02.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_02.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_03",
+      "prompt_file": "prompts_v2/slide_03.json",
+      "final_output": "origin_image_v2/slide_03.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_03.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_04",
+      "prompt_file": "prompts_v2/slide_04.json",
+      "final_output": "origin_image_v2/slide_04.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_04.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_05",
+      "prompt_file": "prompts_v2/slide_05.json",
+      "final_output": "origin_image_v2/slide_05.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_05.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_06",
+      "prompt_file": "prompts_v2/slide_06.json",
+      "final_output": "origin_image_v2/slide_06.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_06.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_07",
+      "prompt_file": "prompts_v2/slide_07.json",
+      "final_output": "origin_image_v2/slide_07.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_07.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_08",
+      "prompt_file": "prompts_v2/slide_08.json",
+      "final_output": "origin_image_v2/slide_08.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_08.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_09",
+      "prompt_file": "prompts_v2/slide_09.json",
+      "final_output": "origin_image_v2/slide_09.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_09.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_10",
+      "prompt_file": "prompts_v2/slide_10.json",
+      "final_output": "origin_image_v2/slide_10.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_10.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_11",
+      "prompt_file": "prompts_v2/slide_11.json",
+      "final_output": "origin_image_v2/slide_11.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_11.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_12",
+      "prompt_file": "prompts_v2/slide_12.json",
+      "final_output": "origin_image_v2/slide_12.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_12.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_13",
+      "prompt_file": "prompts_v2/slide_13.json",
+      "final_output": "origin_image_v2/slide_13.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_13.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_14",
+      "prompt_file": "prompts_v2/slide_14.json",
+      "final_output": "origin_image_v2/slide_14.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_14.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_15",
+      "prompt_file": "prompts_v2/slide_15.json",
+      "final_output": "origin_image_v2/slide_15.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_15.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    },
+    {
+      "slide_id": "slide_16",
+      "prompt_file": "prompts_v2/slide_16.json",
+      "final_output": "origin_image_v2/slide_16.png",
+      "status": "recorded",
+      "selected_backend": "Codex built-in image-generation tool",
+      "sample_generation_method": {
+        "backend_used": "Codex built-in image-generation tool",
+        "tool_name": "Codex image generation capability via codex exec",
+        "mode": "generate with approved sample as style reference",
+        "model_config": "built-in default; exact image model not exposed",
+        "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+        "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+        "input_context_preparation": "Parent provides approved sample as a style-only reference.",
+        "handoff_rule": "Use the same image-generation capability; block if unavailable; do not locally draw a replacement."
+      },
+      "result": {
+        "backend_used": "Codex built-in image-generation tool",
+        "selected_source": "D:\\2026\\GameStudio-CodexKIT\\showcase\\origin_image_v2\\slide_16.png",
+        "qa_note": "Generated image validated; setup/example slides received targeted fix-and-reverify where needed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slide_number": 12,
+  "title": "Bắt đầu bằng một mục tiêu, không cần nhớ tên skill",
+  "out": "origin_image/slide_12.png",
+  "input_images": [
+    {
+      "path": "D:/2026/GameStudio-CodexKIT/showcase/slide-01-origin-story-rustic.png",
+      "role": "approved sample; style-only reference; do not copy exact layout"
+    }
+  ],
+  "sample_generation_method": {
+    "backend_used": "Codex built-in image-generation tool",
+    "tool_name": "Codex image generation capability via codex exec",
+    "mode": "generate with approved sample as style reference for later slides",
+    "model_config": "built-in default; exact image model not exposed",
+    "prompt_source": "showcase/codex-image-rustic-prompt.txt",
+    "approved_sample_path": "D:/2026/GameStudio-CodexKIT/showcase/origin_image/slide_01.png",
+    "input_context_preparation": "Parent provides the approved sample path as a style-only reference. Workers inspect it before generation.",
+    "handoff_rule": "Use the same Codex built-in image-generation capability. Return a blocker if unavailable; do not locally draw a replacement."
+  },
+  "prompt": {
+    "type": "16:9 full-slide PowerPoint image",
+    "language": "Vietnamese",
+    "canvas": {
+      "aspect_ratio": "16:9",
+      "use_full_canvas": true,
+      "slide_number": "do not render"
+    },
+    "style": {
+      "name": "Mộc mạc kỹ thuật / studio notebook",
+      "reference_image": "D:/2026/GameStudio-CodexKIT/showcase/slide-01-origin-story-rustic.png",
+      "visual_direction": "Warm handcrafted technical storytelling on natural off-white paper, subtle fibers and imperfections, charcoal ink, muted forest green, earthy terracotta, ochre and restrained desaturated blue. Hand-drawn technical lines, lightly sketched icons, torn or taped paper cards, generous whitespace, editorial hierarchy. Professional and founder-led, never childish.",
+      "avoid": [
+        "neon",
+        "sci-fi HUD",
+        "glass cards",
+        "glossy 3D",
+        "corporate dashboard",
+        "repeated identical layouts",
+        "watermark",
+        "slide numbers"
+      ]
+    },
+    "deck_context": {
+      "source_summary": "MOStudio Kit originated from the need to coordinate many repositories and senior disciplines in an MMORPG project. One natural-language goal should be routed to the narrowest appropriate role, subagent and skill; deeper workflows progressively load references, scripts and templates. The kit emphasizes evidence labels and escalating mutation gates.",
+      "core_claim": "Một prompt để mở đúng chuyên môn — bằng chứng để biết điều gì thực sự đã xảy ra.",
+      "naming": {
+        "public_product": "MOStudio Kit",
+        "source_repository": "GameStudio-CodexKIT"
+      },
+      "evidence_rule": "Never turn roadmap, historical evidence or missing runtime into a current PASS. Distinguish Verified, Snapshot, Unverified and BLOCKED."
+    },
+    "layout": {
+      "role": "closing",
+      "composition": "Left: a concise paper prompt template with Repository, Goal, Scope, Protected paths, Evidence. Right: a branching route to specialists ending at a prominent evidence stamp. Close with the repository URL and a human, confident final sentence.",
+      "variation_rule": "Keep the approved visual identity but vary composition by page role.",
+      "spacing": "Generous whitespace, crisp hierarchy, no overlap or truncation."
+    },
+    "text": {
+      "title": "Bắt đầu bằng một mục tiêu, không cần nhớ tên skill",
+      "key_points": [
+        "Cung cấp repository, goal, scope, protected paths và evidence mong đợi.",
+        "Router chọn workflow; người dùng vẫn kiểm soát mutation và approval.",
+        "Cài qua Codex marketplace hoặc Agent Skills CLI cho Hermes Agent.",
+        "github.com/hoatv2211/GameStudio-CodexKIT"
+      ],
+      "closing_quote": "Một prompt để mở đúng chuyên môn — bằng chứng để biết điều gì thực sự đã xảy ra.",
+      "text_quality": "Render Vietnamese exactly with correct diacritics and readable presentation-sized text."
+    },
+    "local_context": "",
+    "constraints": [
+      "Use actual image generation, not local drawing or programmatic rendering.",
+      "No watermark, slide number, or unrelated logo.",
+      "No neon, sci-fi HUD, glassmorphism, glossy 3D, or corporate dashboard.",
+      "Preserve honest evidence labels and do not present roadmap as verified capability."
+    ]
+  }
+}
