@@ -311,7 +311,7 @@ class DogfoodEvalTests(unittest.TestCase):
         head = "abc1234"
         dirty_digest = "2" * 64
         scope_digest = "3" * 64
-        timestamp = "2026-08-09T05:00:00+00:00"
+        timestamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         for case in load_cases(root):
             command = "hermes run governed-dogfood"
             project_snapshot = f"{project_name}@{head}+dirty:{dirty_digest[:12]}"

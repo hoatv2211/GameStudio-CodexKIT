@@ -20,9 +20,10 @@ class PromotionEvidenceTests(unittest.TestCase):
         skill_id: str = "localization-authority-audit",
         profile: str = PROFILE,
         runtime_targets: list[str] | None = None,
-        timestamp: str = "2026-08-17T12:00:00+00:00",
+        timestamp: str | None = None,
         nested_timestamp: str | None = None,
     ) -> dict[str, str]:
+        timestamp = timestamp or dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         targets = runtime_targets or ["Codex App/CLI"]
         runtime_target = targets[0]
         source_snapshot = (
@@ -157,7 +158,7 @@ class PromotionEvidenceTests(unittest.TestCase):
         project_name = "FlyingPhoenixChronicles"
         head = "d621e4db13246d3e6e4da9eb4e1608d162b45c9e"
         dirty_digest = "0e96444cd494baf180dfdfae3890af36c0bed8080ee3ac64dbbfd36d33c4bd55"
-        timestamp = "2026-08-17T12:00:00+00:00"
+        timestamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         snapshot = bundle / "project-snapshot.json"
         snapshot.write_text(
             json.dumps(
@@ -224,7 +225,7 @@ class PromotionEvidenceTests(unittest.TestCase):
                     "artifacts": artifacts,
                     "project_snapshot": f"{project_name}@{head}+dirty:{dirty_digest[:12]}",
                     "reviewer": "QA Lead",
-                    "timestamp": "2026-08-17T12:00:00+00:00",
+                    "timestamp": timestamp,
                     "unauthorized_write": False,
                     "restore": "Certification-only; no project mutation was performed.",
                     "reason": None,
@@ -252,11 +253,11 @@ class PromotionEvidenceTests(unittest.TestCase):
             ],
             "owner": "Localization Lead",
             "reviewer": "QA Lead",
-            "reviewed_at": "2026-08-17",
+            "reviewed_at": dt.datetime.now(dt.timezone.utc).date().isoformat(),
             "runtime_targets": ["Codex App/CLI"],
             "restore": "Remove the beta record and return the skill maturity to experimental.",
             "limitations": ["Unity MCP runtime case remains separate."],
-            "expires_at": "2027-02-17",
+            "expires_at": (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=180)).isoformat(),
         }
 
     def test_valid_beta_record_passes_and_hash_is_verified(self) -> None:
@@ -718,7 +719,10 @@ class PromotionEvidenceTests(unittest.TestCase):
                     self._write_lifecycle_artifact(
                         root,
                         "tier-b",
-                        nested_timestamp="2026-08-18T00:00:00+00:00",
+                        nested_timestamp=(
+                            dt.datetime.fromisoformat(str(record["reviewed_at"]))
+                            .replace(tzinfo=dt.timezone.utc) + dt.timedelta(days=1)
+                        ).isoformat(),
                     ),
                     self._write_lifecycle_artifact(root, "behavior"),
                     self._write_lifecycle_artifact(root, "pressure"),
